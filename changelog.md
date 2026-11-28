@@ -1,3 +1,6 @@
+# 1.5.2
+- 2.2091/Geode v6 support
+
 # 1.5.1
 - Removed some stuff that creates usless logs every time you open the PauseLayer
 
