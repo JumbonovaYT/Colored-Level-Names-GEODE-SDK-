@@ -164,7 +164,7 @@ class $modify(PauseLayer) {
 		if (auto level = PlayLayer::get()->m_level) {
 			if (level->m_isEditable) return; // m_levelType is always SearchResult for me so ill just use this
 			
-			if (auto title = typeinfo_cast<CCLabelBMFont*>(this->m_layer->getChildByID("level-name"))) {
+			if (auto title = typeinfo_cast<CCLabelBMFont*>(this->m_mainLayer->getChildByID("level-name"))) {
 				int diff = getLevelDifficulty(level);
 				if (diff == -1) title->setColor(getColorFromModSettings("N/A Level Color"));
 				else title->setColor(getColors()[diff]);
