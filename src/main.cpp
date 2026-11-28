@@ -137,8 +137,8 @@ class $modify(LevelListCell) {
 };
 
 class $modify(InfoLayer) {
-	bool init(GJGameLevel *level, GJUserScore *score, GJLevelList *list) {
-		if (!InfoLayer::init(level, score, list)) return false;
+	bool init(GJGameLevel *level, GJUserScore *score, GJLevelList *list, GJEditorSoundConfig *sound) {
+		if (!InfoLayer::init(level, score, list, sound)) return false;
 		if (!Mod::get()->getSettingValue<bool>("Change Names of InfoLayers")) return true;
 		
 		if(auto title = typeinfo_cast<CCLabelBMFont*>(m_mainLayer->getChildByID("title-label"))) {
@@ -164,7 +164,7 @@ class $modify(PauseLayer) {
 		if (auto level = PlayLayer::get()->m_level) {
 			if (level->m_isEditable) return; // m_levelType is always SearchResult for me so ill just use this
 			
-			if (auto title = typeinfo_cast<CCLabelBMFont*>(this->getChildByID("level-name"))) {
+			if (auto title = typeinfo_cast<CCLabelBMFont*>(this->m_layer->getChildByID("level-name"))) {
 				int diff = getLevelDifficulty(level);
 				if (diff == -1) title->setColor(getColorFromModSettings("N/A Level Color"));
 				else title->setColor(getColors()[diff]);
